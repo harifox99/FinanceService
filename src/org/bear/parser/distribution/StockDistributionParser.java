@@ -16,6 +16,7 @@ public class StockDistributionParser extends ExceptionParserBase
 	String dateString;
 	List<Element> elementList = null;
 	boolean isCurrentMonth;
+	String tableName;
 	public StockDistributionDao getDao() {
 		return dao;
 	}
@@ -39,6 +40,14 @@ public class StockDistributionParser extends ExceptionParserBase
 	}
 	public void setCurrentMonth(boolean isCurrentMonth) {
 		this.isCurrentMonth = isCurrentMonth;
+	}	
+	public String getTableName()
+	{
+		return tableName;
+	}
+	public void setTableName(String tableName)
+	{
+		this.tableName = tableName;
 	}
 	public void getTableContent(Element element) throws TdccException 
 	{
@@ -56,13 +65,13 @@ public class StockDistributionParser extends ExceptionParserBase
 				content = content.replaceAll(",", "");
 				try
 				{
-					if (i == 0 && j == 0)
+					if (i == 1 && j == 0)
 					{
 						entity.setStockID(stockID);
-						SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMM");						
+						SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd");						
 						if (isCurrentMonth)
 						{
-							String month = dateString.substring(4, 6);
+							String month = dateString.substring(4, 8);
 							String year = dateString.substring(0, 4);
 							Date date = dateFormat.parse(year + month);
 							entity.setYearMonth(date);
@@ -265,7 +274,7 @@ public class StockDistributionParser extends ExceptionParserBase
 		if (entity.getD1() == 0 && entity.getP1000000() == 0)
 			throw new TdccException();
 		else
-			dao.insert(entity);
+			dao.insert(entity, "StockDistributionWeekly");
 	}
 	
 	private String convertMonth()

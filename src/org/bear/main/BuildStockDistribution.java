@@ -19,7 +19,7 @@ public class BuildStockDistribution
 	public static void main(String[] args) throws Exception
 	{
 		BuildStockDistribution distribution = new BuildStockDistribution();
-		distribution.getData("20260828", "StockDistribution", true);
+		distribution.getData("20261218", "StockDistributionWeekly", true);
 	}
 	public void getData(String dateString, String tableName, boolean isCurrentMonth)
 	{
@@ -65,7 +65,9 @@ public class BuildStockDistribution
     			parser.setCurrentMonth(isCurrentMonth);
     			parser.setDateString(dateString);
     			parser.setResponseString(resultDoc.outerHtml());
+    			parser.setTableName(tableName);
     			parser.parse(1);	
+    			Thread.sleep(3000);
 			}
 		}
 		catch (Exception ex)
